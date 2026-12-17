@@ -1,5 +1,6 @@
-import { ArrowUpRight, Bike, MapPin, Phone, Clock } from 'lucide-react';
+import { ArrowUpRight, Bike, MapPin, Phone, Clock, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { siteSettings } from '../data/site-settings';
 
 export function Footer() {
   return (
@@ -24,10 +25,26 @@ export function Footer() {
         <div>
           <p className="eyebrow">На связи · демо-данные</p>
           <div className="mt-5 grid gap-4 text-sm text-[hsl(var(--muted-foreground))]">
-            <p className="flex gap-3"><MapPin className="mt-0.5 text-[#b4f83a]" size={17} /><span>г. Омск, ул. Ленина, 21<br /><span className="text-xs">Демо-адрес, уточнить перед публикацией</span></span></p>
-            <p className="flex gap-3"><Phone className="mt-0.5 text-[#b4f83a]" size={17} /><span>+7 (3812) 00-00-00<br /><span className="text-xs">Демо-номер, не для звонков</span></span></p>
-            <p className="flex gap-3"><Clock className="mt-0.5 text-[#b4f83a]" size={17} /><span>График работы будет указан позже</span></p>
+            <p className="flex gap-3"><MapPin className="mt-0.5 text-[#b4f83a]" size={17} /><span>{siteSettings.address}<br /><span className="text-xs">{siteSettings.contactNote}</span></span></p>
+            <p className="flex gap-3"><Phone className="mt-0.5 text-[#b4f83a]" size={17} /><span>{siteSettings.phone}</span></p>
+            {siteSettings.email && <p className="flex gap-3"><Mail className="mt-0.5 text-[#b4f83a]" size={17} /><a href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a></p>}
+            <p className="flex gap-3"><Clock className="mt-0.5 text-[#b4f83a]" size={17} /><span>{siteSettings.hours}</span></p>
+            {siteSettings.socialLinks.map((link) => <a key={link.label} href={link.url} target="_blank" rel="noreferrer" className="hover:text-[#b4f83a]">{link.label}</a>)}
           </div>
+          <a
+            href={`https://2gis.ru/omsk/search/${encodeURIComponent(siteSettings.address)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-5 block overflow-hidden rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] transition hover:border-[#b4f83a]/60"
+            aria-label={`Открыть пример адреса ${siteSettings.address} в 2ГИС`}
+          >
+            <span className="relative flex h-24 items-center justify-center overflow-hidden bg-[linear-gradient(28deg,transparent_46%,rgba(180,248,58,.18)_47%,rgba(180,248,58,.18)_49%,transparent_50%),linear-gradient(145deg,transparent_38%,rgba(148,163,184,.16)_39%,rgba(148,163,184,.16)_41%,transparent_42%),linear-gradient(90deg,rgba(148,163,184,.08)_1px,transparent_1px),linear-gradient(rgba(148,163,184,.08)_1px,transparent_1px)] bg-[size:auto,auto,28px_28px,28px_28px]">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#b4f83a] text-[#11140b] shadow-lg"><MapPin size={19} /></span>
+              <span className="absolute left-3 top-3 rounded-full bg-[hsl(var(--card))]/90 px-2.5 py-1 text-[10px] font-bold tracking-wide text-[hsl(var(--foreground))]">2ГИС · ОМСК</span>
+              <span className="absolute bottom-2 right-3 text-[10px] font-semibold text-[hsl(var(--foreground))] group-hover:text-[#b4f83a]">Открыть карту ↗</span>
+            </span>
+            <span className="block px-3 py-2 text-[10px] leading-4 text-[hsl(var(--muted-foreground))]">Пример адреса; метка не подтверждает расположение магазина.</span>
+          </a>
         </div>
       </div>
       <div className="border-t border-[hsl(var(--border))]">
